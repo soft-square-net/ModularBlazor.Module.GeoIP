@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Sdk Name="soft.square.net.ModularBlazor.Module.Sdk" />
+
+  <!--
+    Core (the domain model): where an address is (Locations/: GeoLocation, the IGeoIpResolver port, which addresses
+    are public) and the ISO 3166-1 country list (Countries/). No references to other layers, no database.
+    The Module SDK compiles it against WebApi.SharedKernel, provided by the host. The name ends in .Core: Domain layer.
+  -->
+
+  <PropertyGroup>
+    <ModuleLayer>Domain</ModuleLayer>
+  </PropertyGroup>
+
+</Project>

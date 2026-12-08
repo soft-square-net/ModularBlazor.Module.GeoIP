@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Sdk Name="soft.square.net.ModularBlazor.Module.Sdk" />
+
+  <!--
+    Infrastructure: the IGeoIpResolver implementations (Resolvers/): one over a MaxMind-format database file read with
+    The module keeps no data of its own, so this layer is compiled as Application (WebApi.Contracts, SharedKernel,
+    ASP.NET Core) instead of the name's default Infrastructure kind, which would bring in WebApi.Data and EF Core.
+    It is not the entry assembly: WebApi.Modules.GeoIP.Web is.
+  -->
+
+  <PropertyGroup>
+    <ModuleLayer>Application</ModuleLayer>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\WebApi.Modules.GeoIP.Core\WebApi.Modules.GeoIP.Core.csproj" />
+    <ProjectReference Include="..\WebApi.Modules.GeoIP.UseCases\WebApi.Modules.GeoIP.UseCases.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="soft.square.net.WebApi.Modules.GeoIP.UnitTests" />
+  </ItemGroup>
+
+</Project>

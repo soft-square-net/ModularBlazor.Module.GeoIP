@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Unit tests: the resolvers (the null one, and the MMDB one over a small database the tests write), the locate use
+       cases, and the geo.countries lookup run the way the host's lookup engine runs it. No host, no network, no
+       downloaded database. -->
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\WebApi.Modules.GeoIP.Core\WebApi.Modules.GeoIP.Core.csproj" />
+    <ProjectReference Include="..\..\src\WebApi.Modules.GeoIP.UseCases\WebApi.Modules.GeoIP.UseCases.csproj" />
+    <ProjectReference Include="..\..\src\WebApi.Modules.GeoIP.Infrastructure\WebApi.Modules.GeoIP.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\WebApi.Modules.GeoIP.Web\WebApi.Modules.GeoIP.Web.csproj" />
+  </ItemGroup>
+
+</Project>

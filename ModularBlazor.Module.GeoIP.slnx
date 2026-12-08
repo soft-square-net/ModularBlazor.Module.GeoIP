@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/WebApi.Modules.GeoIP.Core/WebApi.Modules.GeoIP.Core.csproj" />
+    <Project Path="src/WebApi.Modules.GeoIP.UseCases/WebApi.Modules.GeoIP.UseCases.csproj" />
+    <Project Path="src/WebApi.Modules.GeoIP.Infrastructure/WebApi.Modules.GeoIP.Infrastructure.csproj" />
+    <Project Path="src/WebApi.Modules.GeoIP.Web/WebApi.Modules.GeoIP.Web.csproj" />
+    <Project Path="src/WebApi.Modules.GeoIP.Client/WebApi.Modules.GeoIP.Client.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/WebApi.Modules.GeoIP.UnitTests/WebApi.Modules.GeoIP.UnitTests.csproj" />
+  </Folder>
+</Solution>

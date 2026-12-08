@@ -1,0 +1,53 @@
+# Builds the module against the platform's packages (soft-square-net GitHub Packages feed, version pinned in
+# global.json), tests it, and packs the installable module: the server zip (what the Host Modules page takes) and the
+# hidden API client assembly, kept as artifacts. Nothing is published.
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # NuGet.Config reads the feed's token from here.
+      GITHUB_PACKAGES_TOKEN: ${{ secrets.PACKAGES_TOKEN || secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build
+        run: dotnet build ModularBlazor.Module.GeoIP.slnx -c Release
+
+      - name: Test
+        run: dotnet test ModularBlazor.Module.GeoIP.slnx -c Release --no-build
+
+      # The server part is the entry project's output (every layer plus MaxMind.Db, Mediator and Ardalis.Result);
+      # no database file is ever included (see docs/design.md).
+      - name: Pack
+        run: |
+          mkdir -p out/client
+          (cd src/WebApi.Modules.GeoIP.Web/bin/Release/net10.0 && zip -qr "$GITHUB_WORKSPACE/out/geoip.zip" . -x '*.mmdb')
+          cp src/WebApi.Modules.GeoIP.Client/bin/Release/net10.0/soft.square.net.WebApi.Modules.GeoIP.Client.dll out/client/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: geoip-module
+          path: out/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build-output
+          path: src/*/bin/Release/net10.0/

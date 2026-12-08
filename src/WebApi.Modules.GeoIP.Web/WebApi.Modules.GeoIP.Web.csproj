@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Sdk Name="soft.square.net.ModularBlazor.Module.Sdk" />
+
+  <!--
+    Web: the module's entry assembly and composition root, the one the runtime loads. It holds the IRuntimeModule
+    (GeoIpModule.cs), the service registration (Configurations/), the HTTP endpoints, one file per endpoint
+    (Endpoints/), mapped by GeoIpRoutes, the module's only ICarterModule, and the lookups (Lookups/GeoLookups.cs).
+    References UseCases and Infrastructure (to register them). Endpoints call use cases through Mediator.
+
+    Not referenced by the WebApi: zip this project's build output (bin/<Configuration>/net10.0, which holds every
+    layer and the private packages, MaxMind.Db among them) and upload it to POST /api/admin/modules.
+
+    No data: ModuleUsesData is off, so neither WebApi.Data nor EF Core is referenced. EnableDynamicLoading writes the
+    .deps.json the module loader resolves with.
+  -->
+
+  <PropertyGroup>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <ModuleUsesData>false</ModuleUsesData>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Ardalis.Result" Version="$(ArdalisResultVersion)" />
+    <PackageReference Include="Mediator.Abstractions" Version="$(MediatorVersion)" />
+    <!-- Generates the module's mediator (handler table, AddMediator) into this assembly at compile time. -->
+    <PackageReference Include="Mediator.SourceGenerator" Version="$(MediatorVersion)" PrivateAssets="all"
+                      IncludeAssets="runtime; build; native; contentfiles; analyzers; buildtransitive" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\WebApi.Modules.GeoIP.UseCases\WebApi.Modules.GeoIP.UseCases.csproj" />
+    <ProjectReference Include="..\WebApi.Modules.GeoIP.Infrastructure\WebApi.Modules.GeoIP.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

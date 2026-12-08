@@ -3,6 +3,7 @@
 
   <!--
     Infrastructure: the IGeoIpResolver implementations (Resolvers/): one over a MaxMind-format database file read with
+    MaxMind.Db (private: copied into the module's output), and the null resolver used when no database is configured.
     The module keeps no data of its own, so this layer is compiled as Application (WebApi.Contracts, SharedKernel,
     ASP.NET Core) instead of the name's default Infrastructure kind, which would bring in WebApi.Data and EF Core.
     It is not the entry assembly: WebApi.Modules.GeoIP.Web is.
@@ -11,6 +12,10 @@
   <PropertyGroup>
     <ModuleLayer>Application</ModuleLayer>
   </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MaxMind.Db" Version="$(MaxMindDbVersion)" />
+  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\WebApi.Modules.GeoIP.Core\WebApi.Modules.GeoIP.Core.csproj" />

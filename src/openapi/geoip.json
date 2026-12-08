@@ -2,6 +2,7 @@
   "openapi": "3.1.1",
   "info": {
     "title": "GeoIP",
+    "description": "IP address to country (and city) from a MaxMind-format database, and the countries lookup (geo.countries).",
     "version": "0.1.0"
   },
   "servers": [
@@ -9,6 +10,133 @@
       "url": "/"
     }
   ],
-  "paths": {},
-  "components": {}
+  "paths": {
+    "/api/geo/ip/me": {
+      "get": {
+        "tags": [
+          "GeoIP"
+        ],
+        "summary": "Where the caller is: country (ISO 3166-1 alpha-2, the geo.countries key), and city when the database has it.",
+        "operationId": "GeoIP_LocateMe",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GeoLocationDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/geo/ip": {
+      "get": {
+        "tags": [
+          "GeoIP"
+        ],
+        "summary": "Where an IPv4 or IPv6 address is: country, and city when the database has it. 400 for text that is not an address.",
+        "operationId": "GeoIP_LocateAddress",
+        "parameters": [
+          {
+            "name": "address",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GeoLocationDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "GeoLocationDto": {
+        "required": [
+          "countryCode",
+          "countryName",
+          "countryNameAr",
+          "countryNameEn",
+          "continentCode",
+          "subdivisionCode",
+          "city",
+          "precision",
+          "source"
+        ],
+        "type": "object",
+        "properties": {
+          "countryCode": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "countryName": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "countryNameAr": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "countryNameEn": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "continentCode": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "subdivisionCode": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "city": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "precision": {
+            "type": "string"
+          },
+          "source": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "GeoIP"
+    }
+  ]
 }

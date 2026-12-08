@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using soft.square.net.WebApi.Modules.GeoIP.UseCases.Behaviors;
+using soft.square.net.WebApi.Modules.GeoIP.UseCases.Locate;
 
 namespace soft.square.net.WebApi.Modules.GeoIP.Web.Configurations;
 
@@ -19,7 +20,7 @@ public static class MediatorConfig
             // One type from each assembly that holds handlers.
             options.Assemblies =
             [
-                typeof(LoggingBehavior<,>)   // UseCases
+                typeof(LocateAddressQuery)   // UseCases
             ];
 
             options.PipelineBehaviors =
